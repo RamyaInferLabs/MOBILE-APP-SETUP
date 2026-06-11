@@ -1,11 +1,17 @@
 import { Link } from "expo-router";
 import { View, Text } from "react-native";
-import SingIn from "./(auth)/SingIn";
+
+import '../../global.css'
+import {SafeAreaView } from "react-native-safe-area-context";
+
+
+
+
 export default function Index() {
   return (
-    <View className="flex-1 bg-red-500 items-center justify-center">
+    <SafeAreaView className = 'flex-1 bg-background p-5' >
       <Text className="text-white text-2xl">
-        Test
+        welcome to nativewind
       </Text>
       <Link href = "/onboarding" className="mt-4 rounded bg-primary text-white p-4">go to onboarding</Link>
       <Link href = "/(auth)/SingIn">Log In</Link>
@@ -13,6 +19,7 @@ export default function Index() {
 
 
         <Link href = "/subscriptions/spotify">Spotify Subscription</Link>
+        {/* dynamic routing */}
         <Link href = {{
           pathname :"/subscriptions/[id]",
           params :{ id : "claude"}
@@ -20,6 +27,6 @@ export default function Index() {
           >
             claude max subscription
           </Link>
-    </View>
+    </SafeAreaView>
   );
 }

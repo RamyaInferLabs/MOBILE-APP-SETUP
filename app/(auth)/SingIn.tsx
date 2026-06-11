@@ -1,5 +1,5 @@
-import { View, Text } from 'react-native'
-import { Link } from 'expo-router'
+import { View, Text,Pressable } from 'react-native'
+import { Link, router } from 'expo-router'
 import React from 'react'
 
 const SingIn = () => {
@@ -7,6 +7,9 @@ const SingIn = () => {
     <View>
       <Text>SingIn</Text>
       <Link  href = "/(auth)/SingUp">create an account</Link>
+        <Pressable  className ="mt-4 bg-white rounded "onPress={() => router.push("/")}>
+        <Text>Go Home</Text>
+      </Pressable>
     </View>
   )
 }
